@@ -1,0 +1,16 @@
+services:
+  k12-itops-news:
+    build: .
+    container_name: k12-itops-news
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:30306:30306"
+    environment:
+      - NODE_ENV=production
+      - PORT=30306
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:30306/api/sources"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

@@ -1,0 +1,15 @@
+{
+  "key": "itops",
+  "title": "K12 IT Ops Newsletter",
+  "description": "IT operations news for K12 school districts: platform changes, outages, devices, E-Rate, student privacy and staffing. Sponsored by SoftwareStudioK12.com.",
+  "url": "https://news.softwarestudiok12.com/",
+  "sponsor": {
+    "name": "SoftwareStudioK12",
+    "url": "https://softwarestudiok12.com/",
+    "logo": "brand/sponsor-softwarestudiok12.svg",
+    "disclosure": "This newsletter is sponsored by SoftwareStudioK12. The sponsor has no say in which articles appear; they are selected automatically by keyword.",
+    "message": "Help desk, device sync, software catalog and more for K12 districts. Built by working K12 IT, priced by district size, never per technician.",
+    "cta": "See the studios",
+    "utm_source": "k12-itops-news"
+  }
+}

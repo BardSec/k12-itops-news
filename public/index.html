@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-site="itops">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K12 IT Ops Newsletter — IT Operations News for School Districts</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="brand/brand.css" />
+  <link rel="alternate" type="application/rss+xml" title="K12 IT Ops Newsletter" href="feed.xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="brand/edtechirl-badge-180.png" />
+</head>
+<body>
+
+  <!-- ── EdTech IRL network bar (same on every EdTech IRL news site) ── -->
+  <nav class="network-bar" aria-label="EdTech IRL sites">
+    <div class="network-inner">
+      <a class="network-brand" href="https://www.edtechirl.com/">
+        <img src="brand/edtechirl-badge-64.png" alt="" width="28" height="28" />
+        <span>EdTech IRL</span>
+      </a>
+      <ul class="network-links">
+        <li><a href="https://news.edtechirl.com/">K12 Cyber<span class="nl-tail"> Watch</span></a></li>
+        <li><a href="https://hied-news.edtechirl.com/">HiEd Security<span class="nl-tail"> News</span></a></li>
+        <li><a href="https://ressec-news.edtechirl.com/">Research Security<span class="nl-tail"> News</span></a></li>
+        <li><a href="https://news.softwarestudiok12.com/" aria-current="page">K12 IT Ops</a></li>
+        <li><a href="https://www.edtechirl.com/">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛠️</span>
+        <div>
+          <span class="logo-title">K12 IT Ops Newsletter</span>
+          <span class="logo-sub">IT operations news for school districts · Sponsored by SoftwareStudioK12.com</span>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="badge live">● LIVE FEED</span>
+        <span class="feed-note">Feed is rebuilt every 30 minutes</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Controls bar ── -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search articles…"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Category filter -->
+      <div class="filter-wrap">
+        <label for="category-select">Show</label>
+        <select id="category-select">
+          <option value="">Everything</option>
+          <option value="platform">Platform changes</option>
+          <option value="outage">Outages &amp; recalls</option>
+          <option value="devices">Devices</option>
+          <option value="funding">Funding &amp; purchasing</option>
+          <option value="privacy">Apps &amp; privacy</option>
+          <option value="staffing">Leadership &amp; staffing</option>
+          <option value="edtechirl">EdTech IRL</option>
+        </select>
+      </div>
+
+      <!-- Source filter -->
+      <div class="filter-wrap">
+        <label for="source-select">Source</label>
+        <select id="source-select">
+          <option value="">All Sources</option>
+        </select>
+      </div>
+
+      <!-- Sort -->
+      <div class="filter-wrap">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main layout ── -->
+  <main class="main-layout">
+
+    <!-- Feed -->
+    <section class="feed-section">
+      <div class="feed-header">
+        <h2 id="feed-title">Latest Articles</h2>
+        <span id="article-count" class="count-badge"></span>
+      </div>
+
+      <div id="feed" class="feed"></div>
+
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="sidebar-card subscribe-card">
+        <h3>Subscribe</h3>
+        <p>Get new articles in any feed reader (Feedly, NetNewsWire, Inoreader and others).</p>
+        <a class="subscribe-btn" href="feed.xml">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8h-2.5A5.5 5.5 0 0 0 1 9.5zM1 1a14 14 0 0 1 14 14h-2.5A11.5 11.5 0 0 0 1 3.5z" fill="currentColor"/></svg>
+          RSS feed
+        </a>
+      </div>
+
+      <!-- SPONSOR_CARD -->
+
+      <div class="sidebar-card">
+        <h3>About This Feed</h3>
+        <p>
+          K12 IT Ops Newsletter collects news for the people who run technology in
+          school districts: changes to Google Workspace, ChromeOS, Microsoft 365
+          and iPadOS, edtech outages and device recalls, student devices, E-Rate
+          and purchasing, student data privacy, and IT staffing. The feed is
+          rebuilt automatically every 30 minutes.
+        </p>
+        <p class="sidebar-note">
+          Security incidents aren't covered here. For ransomware, breaches and
+          attacks on schools, see
+          <a href="https://news.edtechirl.com/">K12 Cyber Watch</a>.
+        </p>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Key Topics</h3>
+        <div class="tag-cloud" id="tag-cloud">
+          <span class="tag" data-q="E-Rate">E-Rate</span>
+          <span class="tag" data-q="Chromebook">Chromebooks</span>
+          <span class="tag" data-q="ChromeOS">ChromeOS</span>
+          <span class="tag" data-q="iPadOS">iPadOS</span>
+          <span class="tag" data-q="Google Workspace">Google Workspace</span>
+          <span class="tag" data-q="Microsoft">Microsoft</span>
+          <span class="tag" data-q="Intune">Intune</span>
+          <span class="tag" data-q="outage">Outages</span>
+          <span class="tag" data-q="recall">Recalls</span>
+          <span class="tag" data-q="privacy">Privacy</span>
+          <span class="tag" data-q="COPPA">COPPA</span>
+          <span class="tag" data-q="FERPA">FERPA</span>
+          <span class="tag" data-q="AI">AI</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Sources</h3>
+        <ul id="source-list" class="source-list"></ul>
+      </div>
+
+      <div class="sidebar-card stat-card">
+        <div class="stat">
+          <span id="stat-total">—</span>
+          <small>Articles indexed</small>
+        </div>
+        <div class="stat">
+          <span id="stat-sources">—</span>
+          <small>News sources</small>
+        </div>
+        <div class="stat">
+          <span id="stat-refresh">—</span>
+          <small>Last refreshed</small>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ── EdTech IRL network footer ── -->
+  <footer class="network-footer">
+    <div class="footer-inner">
+      <a href="https://www.edtechirl.com/" aria-label="EdTech IRL"><img src="brand/edtechirl-badge-64.png" alt="" width="40" height="40" /></a>
+      <p>
+        News feeds from <a href="https://www.edtechirl.com/">EdTech IRL</a>:
+        <a href="https://news.edtechirl.com/">K12 Cyber Watch</a> · <a href="https://hied-news.edtechirl.com/">HiEd Security News</a> · <a href="https://ressec-news.edtechirl.com/">Research Security News</a> · <a href="https://news.softwarestudiok12.com/" aria-current="page">K12 IT Ops Newsletter</a>
+      </p>
+      <!-- SPONSOR_FOOTER -->
+    </div>
+  </footer>
+
+  <!-- ── Skeleton template ── -->
+  <template id="skeleton-tpl">
+    <article class="card skeleton">
+      <div class="sk-line sk-title"></div>
+      <div class="sk-line sk-meta"></div>
+      <div class="sk-line sk-body"></div>
+      <div class="sk-line sk-body short"></div>
+    </article>
+  </template>
+
+  <!-- ── Article card template ── -->
+  <template id="card-tpl">
+    <article class="card">
+      <div class="card-source-row">
+        <span class="card-source"></span>
+        <span class="cat-badge"></span>
+        <time class="card-date"></time>
+      </div>
+      <h3 class="card-title"><a class="card-link" target="_blank" rel="noopener noreferrer"></a></h3>
+      <p class="card-summary"></p>
+      <a class="card-read-more" target="_blank" rel="noopener noreferrer">Read full article →</a>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
