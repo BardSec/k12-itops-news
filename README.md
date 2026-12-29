@@ -2,7 +2,7 @@
 
 A news aggregator for **the people who run technology in K12 school districts**, sponsored by [SoftwareStudioK12](https://softwarestudiok12.com/). It collects platform changes (Google Workspace, ChromeOS, Microsoft 365, Intune, iPadOS), edtech outages and device recalls, student device news, E-Rate and purchasing, student data privacy, and IT leadership and staffing. It pulls from 35 sources, filters for relevance, deduplicates and shows the results in a searchable web page.
 
-**Status: built and tested locally. Not yet deployed.** Planned address: https://news.softwarestudiok12.com (see "Deployment" for what is left).
+Live site: https://news.softwarestudiok12.com (also https://k12-itops-news.pages.dev)
 
 Companion to [k12-cyber-news](../k12-cyber-news) (K12 security), [hied-news](../hied-news) (higher ed) and [ressec-news](../ResSec-News) (research security). This repo started as a copy of hied-news.
 
@@ -26,7 +26,7 @@ Every article is tagged with one category, shown as a badge and filterable with 
 
 ## How it works
 
-- **Production (planned):** a static site on Cloudflare Pages, built by `.github/workflows/deploy.yml`. The build fetches every feed, writes `dist/data/articles.json` and deploys `dist/`. If the fetch looks unhealthy (fewer than 20 articles, or more than half the feeds failing), the build fails and the last good deploy stays live.
+- **Production:** a static site on Cloudflare Pages, built by `.github/workflows/deploy.yml`. The build fetches every feed, writes `dist/data/articles.json` and deploys `dist/`. If the fetch looks unhealthy (fewer than 20 articles, or more than half the feeds failing), the build fails and the last good deploy stays live.
 - **Local dev / Docker:** `server.js` serves the same frontend and the same `/data/*.json` paths from an in-memory cache that refreshes every 15 minutes.
 
 Both use the same feed list and filters in `lib/aggregator.js`.
@@ -35,7 +35,7 @@ Both use the same feed list and filters in `lib/aggregator.js`.
 
 | Group | Sources | How articles are chosen |
 |---|---|---|
-| Own content | EdTech IRL | Everything |
+| Own content | EdTech IRL | Everything. Substack blocks GitHub's build servers (403), so in production the posts come from a backup Google News search of edtechirl.com, which lags by a day or so |
 | Platform vendors | Google Workspace Updates | Weekly recap, plus posts about education, Classroom or the Admin console |
 | | Chrome Releases | ChromeOS stable and long-term-support updates only |
 | | Microsoft EDU "What's New" | Everything |
@@ -105,15 +105,18 @@ npm run build && python3 -m http.server 30306 --bind 127.0.0.1 --directory dist
 | `MAX_AGE_DAYS` | `365` | Drop articles older than this. Google News searches otherwise return stories years old |
 | `MIN_ARTICLES` | `20` | Static build fails, and skips the deploy, below this many articles |
 
-## Deployment (Cloudflare Pages) — not done yet
+## Deployment (Cloudflare Pages)
 
-Nothing outside this folder exists yet: no GitHub repo, no Pages project, no DNS record. To go live:
+- GitHub repo: `BardSec/k12-itops-news` (public). Pages project: `k12-itops-news`, production branch `main`, in the same Cloudflare account as the other news sites.
+- GitHub repo secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- The workflow runs on push to `main`, on GitHub's schedule (twice an hour on paper, often hours late), and on manual dispatch (**Actions → Build & deploy → Run workflow**).
+- Custom domain: `news.softwarestudiok12.com`, a proxied CNAME to `k12-itops-news.pages.dev` in the softwarestudiok12.com zone, plus a custom domain on the Pages project. The explicit record takes precedence over the zone's `*.softwarestudiok12.com` wildcard, which routes district subdomains to the app.
 
-1. Create the GitHub repo and push `main`. Add repo secrets `CLOUDFLARE_API_TOKEN` (Pages edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
-2. Create the Pages project: `npx wrangler pages project create k12-itops-news --production-branch=main`.
-3. Run the workflow once from the Actions tab, then add `news.softwarestudiok12.com` as a custom domain on the Pages project (a proxied CNAME to `k12-itops-news.pages.dev` in the softwarestudiok12.com zone).
-4. Add this repo to the `edtechirl-news-rebuild-cron` Worker (`TARGETS` in `k12-cyber-news/worker/deploy.sh`) and to the GitHub token it uses, so the site rebuilds every 30 minutes. Until then only GitHub's own schedule runs, often hours late.
-5. Add the "K12 IT Ops" link and the `itops` accent to the other three sites (see "Branding").
+Still to do:
+
+1. Add this repo to the `edtechirl-news-rebuild-cron` Worker (`TARGETS` in `k12-cyber-news/worker/deploy.sh`) and to the fine-grained GitHub token it uses, so the site rebuilds every 30 minutes. Until then only GitHub's own schedule runs.
+2. Add the "K12 IT Ops" link and the `itops` accent to the other three sites (see "Branding").
+3. Reserve `news` as a district slug in SoftwareStudioK12 so no tenant can claim it.
 
 - **Keepalive:** GitHub disables scheduled workflows in public repos after 60 days with no commits. When the last commit is 25+ days old, a scheduled or Worker-started run pushes an empty `keepalive` commit as `github-actions[bot]`.
 - **Browser cache:** the build stamps JS and CSS URLs with a content hash. Check the softwarestudiok12.com zone's Browser Cache TTL; on edtechirl.com it is 4 hours, which is why the hashes exist.
