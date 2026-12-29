@@ -115,8 +115,7 @@ npm run build && python3 -m http.server 30306 --bind 127.0.0.1 --directory dist
 Still to do:
 
 1. Add this repo to the `edtechirl-news-rebuild-cron` Worker (`TARGETS` in `k12-cyber-news/worker/deploy.sh`) and to the fine-grained GitHub token it uses, so the site rebuilds every 30 minutes. Until then only GitHub's own schedule runs.
-2. Add the "K12 IT Ops" link and the `itops` accent to the other three sites (see "Branding").
-3. Reserve `news` as a district slug in SoftwareStudioK12 so no tenant can claim it.
+2. Reserve `news` as a district slug in SoftwareStudioK12 so no tenant can claim it.
 
 - **Keepalive:** GitHub disables scheduled workflows in public repos after 60 days with no commits. When the last commit is 25+ days old, a scheduled or Worker-started run pushes an empty `keepalive` commit as `github-actions[bot]`.
 - **Browser cache:** the build stamps JS and CSS URLs with a content hash. Check the softwarestudiok12.com zone's Browser Cache TTL; on edtechirl.com it is 4 hours, which is why the hashes exist.
@@ -153,7 +152,7 @@ This site is sponsored by [SoftwareStudioK12](https://softwarestudiok12.com/), a
 The page uses the same layout, top bar and footer as the three EdTech IRL news feeds ([K12 Cyber Watch](https://news.edtechirl.com/), [HiEd Security News](https://hied-news.edtechirl.com/), [Research Security News](https://ressec-news.edtechirl.com/)), with a fourth "K12 IT Ops" link.
 
 - Accent: violet `#6D28D9` for text, `#8B5CF6` for highlights, picked with `<html data-site="itops">`.
-- `public/brand/brand.css` here has the `itops` accent added. **The other three repos don't have it yet**, and their top bars and footers don't link here. When this site goes live, copy `brand.css` to them and add the link to each `index.html`.
+- `public/brand/brand.css` is **identical in all four repos** and holds every site's accent. Edit it in one repo and copy it to the other three.
 - `public/brand/` also holds the IRL badge (`edtechirl-badge-64.png`, `-180.png`, `favicon-32.png`).
 
 ## Tech stack

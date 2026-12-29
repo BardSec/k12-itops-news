@@ -231,8 +231,8 @@ html[data-site="ressec"] {
   .network-links li:last-child { display: none; }
 }
 
-/* Phones: drop the last word of each site name in the bar ("K12 Cyber",
-   "HiEd Security", "Research Security") so the links fit on one row. */
+/* Phones: shorten each site name in the bar ("K12 Cyber", "HiEd Security",
+   "Research Security", "IT Ops") so the links fit on one row. */
 @media (max-width: 600px) {
   .nl-tail { display: none; }
 }
